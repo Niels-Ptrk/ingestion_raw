@@ -1,0 +1,19 @@
+services:
+  nifi:
+    image: apache/nifi:latest
+    container_name: nifi-tp1
+    ports:
+      - "8443:8443"
+    environment:
+      - SINGLE_USER_CREDENTIALS_USERNAME=${NIFI_USERNAME}
+      - SINGLE_USER_CREDENTIALS_PASSWORD=${NIFI_PASSWORD}
+      - NIFI_WEB_HTTPS_PORT=8443
+    volumes:
+      - ./drivers:/opt/nifi/nifi-current/drivers:ro
+      - ./nifi_data/conf:/opt/nifi/nifi-current/conf
+      - ./nifi_data/flowfile_repository:/opt/nifi/nifi-current/flowfile_repository
+      - ./nifi_data/content_repository:/opt/nifi/nifi-current/content_repository
+      - ./nifi_data/provenance_repository:/opt/nifi/nifi-current/provenance_repository
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped

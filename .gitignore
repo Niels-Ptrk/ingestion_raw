@@ -1,0 +1,14 @@
+# Secrets et variables locales (NE JAMAIS COMMITER)
+.env
+
+# Drivers JDBC téléchargés localement
+drivers/*.jar
+
+# Données internes et logs du conteneur NiFi
+nifi_data/
+*.log
+
+# Système / IDE
+.DS_Store
+Thumbs.db
+.vscode/
