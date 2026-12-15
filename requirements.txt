@@ -1,3 +1,5 @@
-requests,
- oracledb, 
- python-dotenv
+requests
+oracledb
+python-dotenv
+pytest
+responses
