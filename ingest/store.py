@@ -42,3 +42,29 @@ def store_items(
 
     conn.commit()
     return inserees, doublons
+
+def store_rejects(
+    conn: oracledb.Connection,
+    source: str,
+    endpoint: str,
+    rejects: list[tuple[dict, str]],
+    run_id: str,
+    id_field: str = "id",
+) -> int:
+    """Enregistre les lignes rejetées avec leur raison dans staging.rejets."""
+    if not rejects:
+        return 0
+
+    sql = """
+        INSERT INTO rejets (source, endpoint, external_id, raison, run_id, payload)
+        VALUES (:1, :2, :3, :4, :5, :6)
+    """
+    with conn.cursor() as cur:
+        cur.setinputsizes(None, None, None, None, None, oracledb.DB_TYPE_JSON)
+        for item, raison in rejects:
+            raw_id = item.get(id_field)
+            external_id = str(raw_id) if raw_id is not None else None
+            cur.execute(sql, [source, endpoint, external_id, raison, run_id, item])
+
+    conn.commit()
+    return len(rejects)
