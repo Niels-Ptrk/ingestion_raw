@@ -1,6 +1,8 @@
 import os
 import oracledb
+from dotenv import load_dotenv
 
+load_dotenv()
 
 def get_connection() -> oracledb.Connection:
     """Ouvre une connexion Oracle depuis les variables d'environnement."""
